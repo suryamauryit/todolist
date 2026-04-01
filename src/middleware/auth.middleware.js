@@ -4,17 +4,24 @@ const protect = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {//Read the Authorization header from the request.
+    // 1. Check token exists
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({
         message: "Unauthorized - No token provided",
       });
     }
 
+    // 2. Extract token
     const token = authHeader.split(" ")[1];
 
+    // 3. Verify token
     const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
 
-    req.user = decoded;
+    // 4. Attach ONLY what you need (important)
+    req.user = {
+      id: decoded.id,   // 🔥 keep it consistent everywhere
+    };
+
     next();
   } catch (error) {
     return res.status(401).json({
@@ -22,7 +29,5 @@ const protect = (req, res, next) => {
     });
   }
 };
-
-
 
 module.exports = protect;

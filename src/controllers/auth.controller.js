@@ -112,9 +112,10 @@ const login = async (req, res) => {     //👉 “This function handles user log
       });
     }
 
-    const accessToken = generateAccessToken(user._id);  //Create short-lived access token.Protected API calls.
-    const refreshToken = generateRefreshToken(user._id);
-
+    // const accessToken = generateAccessToken(user._id);  //Create short-lived access token.Protected API calls.
+    // const refreshToken = generateRefreshToken(user._id);
+const accessToken =generateAccessToken(user)
+const refreshToken = generateRefreshToken(user)
     // Save refresh token in DB
     user.refreshToken = refreshToken;
     await user.save();
